@@ -1,0 +1,29 @@
+services:
+  nexora-app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      NEXORA_DB_PATH: /data/nexora.db
+    volumes:
+      - nexora_data:/data
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nexora
+      POSTGRES_USER: nexora
+      POSTGRES_PASSWORD: nexora_dev_password
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  nexora_data:
